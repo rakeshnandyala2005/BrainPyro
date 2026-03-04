@@ -1,0 +1,78 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #2563eb; /* Blue color */
+  font-weight: bold;
+}
+
+.prose h2 {
+  color: #3b82f6; /* Blue title */
+  font-weight: 700;
+}
+
+.prose p {
+  color: #111;
+  font-size: 1rem;
+}
+
+.example-box {
+  border: 2px solid #3b82f6;
+  border-radius: 8px;
+  background-color: #f0f9ff;
+  padding: 1rem;
+  margin: 1rem 0;
+  color: #1e3a8a;
+}
+
+.example-title {
+  font-weight: 600;
+  color: #1e40af;
+  margin-bottom: 0.5rem;
+}
+
+.example-output {
+  color: #065f46; /* Teal for output */
+  font-family: monospace;
+  margin-top: 0.5rem;
+}
+
+.note-box {
+  border: 2px solid #fbbf24;
+  background-color: #fff7d0;
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  color: #a16207;
+  font-weight: 600;
+}
+.prose h2 { color: #2563eb; font-size: 2em; font-weight: 700; }
+.prose h3 { color: #06b6d4; font-size: 1.5em; font-weight: 600; }
+.prose h4 { color: #a21caf; font-size: 1.2em; font-weight: 600; }
+.prose p  { color: #222; font-size: 1em; }
+.note-box { background: #fff7d6; border-left: 5px solid #fbbf24; border-radius: 10px; padding: 1em; margin: 1.2em 0; color: #854d0e; font-weight: 600; }
+.example-box { background: #f0f9ff; border: 2px solid #2563eb; border-radius: 8px; margin: 1.5em 0; padding: 1em; }
+.example-title.green { color: #059669; }
+.example-title.orange { color: #ea580c; }
+.example-title.red { color: #dc2626; }
+pre code { background: #1e293b !important; color: #fff !important; border-radius: 0.5em !important; padding: 0.7em !important; }
+.example-output { background: #e0fce3; color: #059669; padding: 0.3em 1em; border-radius: 0.5em; margin-top: 0.6em;}
+.next-topic-link { color: #2563eb !important; font-weight: bold; border: 1px solid #2563eb; border-radius: 0.7em; padding:0.4em 1.2em; background: #f0f9ff; display: inline-block; margin-top: 2em; }
+

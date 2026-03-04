@@ -1,0 +1,46 @@
+
+/* ✅ Add this CSS in your global stylesheet (index.css or App.css) */
+@keyframes gradient-x {
+  0% { background-color: #facc15; }   /* bright yellow */
+  50% { background-color: #f0c92f; }  /* light yellow */
+  100% { background-color: #f1e347; } /* pale yellow */
+}
+
+.animate-gradient-x {
+  animation: gradient-x 8s ease infinite alternate;
+}
+.prose h2 { color: #2563eb; font-weight: 700; } /* blue for main topics */
+.prose h3 { color: #0d9488; font-weight: 600; } /* teal for subtopics */
+.prose h4 { color: #8b5cf6; font-weight: 600; } /* purple for subtypes */
+.prose p { color: #222; }
+.prose ul { margin-bottom: 1em; }
+
+.example-box {
+  border: 2px solid #2563eb;
+  background-color: #f0f9ff;
+  border-radius: 10px;
+  padding: 1em;
+  margin: 1.5em 0;
+}
+.example-title { font-size: 1.1em; font-weight: bold; margin-bottom: 0.3em; }
+.example-title.green { color: #059669; }   /* easy */
+.example-title.orange { color: #ea580c; }  /* medium */
+.example-title.red { color: #dc2626; }     /* hard */
+pre code { background: #1e293b !important; color: #fff !important; border-radius: 0.5em; padding: 0.7em; display: block; }
+.example-output { color: #059669; margin: 0.6em 0 0.6em 0; background: #e0fce3; border-radius: 0.3em; padding: 0.3em 0.8em; }
+.note-box {
+  background-color: #fefcbf;
+  border-left: 8px solid #fbbf24;
+  border-radius: 10px;
+  padding: 1em;
+  margin: 1.5em 0;
+  font-weight: 500;
+  color: #92400e;
+}
+.next-topic-link {
+  color: #2563eb !important;
+  font-weight: bold;
+  font-size: 1.1em;
+  border: 1px solid #2563eb; border-radius:0.7em; padding:0.4em 1.2em;
+  margin-top: 2em; background: #f0f9ff; display: inline-block;
+}
