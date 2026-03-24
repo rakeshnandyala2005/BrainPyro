@@ -100,15 +100,12 @@
 
 
 import express from "express";
+import mongoose from "mongoose";
 import cors from "cors";
 import path from "path";
 import fs from "fs";
 import dotenv from "dotenv";
 
-// MySQL Database
-import { pool, initializeDatabase } from "./config/database.js";
-
-// Import routes (will need to update these too)
 import authRoutes from "./routes/authRoutes.js";
 import courseRoutes from "./routes/coursesRoute.js";
 import paymentRoutes from "./routes/paymentRoute.js";
@@ -120,20 +117,25 @@ dotenv.config();
 const app = express();
 
 // Middleware
-app.use(cors({
-  origin: ["http://localhost:3000", "http://localhost:3001"],
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  credentials: true,
-}));
+app.use(
+  cors({
+    origin: ["http://localhost:3000", "http://localhost:3001"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 // Static folder for uploads
-app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
+app.use(
+  "/uploads",
+  express.static(path.join(process.cwd(), "uploads"))
+);
 
 // Video streaming
 app.get("/video/:filename", (req, res) => {
   const videoPath = path.join(process.cwd(), "uploads", req.params.filename);
-  
+
   if (!fs.existsSync(videoPath)) {
     return res.status(404).send("Video not found");
   }
@@ -146,6 +148,7 @@ app.get("/video/:filename", (req, res) => {
     const parts = range.replace(/bytes=/, "").split("-");
     const start = parseInt(parts[0], 10);
     const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
+
     const chunksize = end - start + 1;
     const file = fs.createReadStream(videoPath, { start, end });
     const head = {
@@ -154,6 +157,7 @@ app.get("/video/:filename", (req, res) => {
       "Content-Length": chunksize,
       "Content-Type": "video/mp4",
     };
+
     res.writeHead(206, head);
     file.pipe(res);
   } else {
@@ -174,55 +178,50 @@ app.use("/api/tutorials", tutorialRoutes);
 app.use("/api/enrollments", enrollmentRoutes);
 app.use("/api/compiler", compilerRoute);
 
-// Health check
-app.get("/health", async (req, res) => {
-  try {
-    await pool.execute("SELECT 1");
-    res.json({ 
-      status: "healthy", 
-      database: "MySQL",
-      timestamp: new Date().toISOString()
+// Health check for MongoDB
+app.get("/health", (req, res) => {
+  const state = mongoose.connection.readyState;
+  const status = state === 1 ? "healthy" : "unhealthy";
+
+  res
+    .status(status === "healthy" ? 200 : 500)
+    .json({
+      status,
+      database: "MongoDB",
+      mongooseState: state,
+      timestamp: new Date().toISOString(),
     });
-  } catch (error) {
-    res.status(500).json({ 
-      status: "unhealthy", 
-      error: error.message 
-    });
-  }
 });
 
 // Default route
 app.get("/", (req, res) => {
-  res.json({ 
-    message: "Edu Platform API", 
+  res.json({
+    message: "Edu Platform API",
     version: "1.0",
-    database: "MySQL"
+    database: "MongoDB",
   });
 });
 
-// Start server
-const PORT = process.env.PORT || 5000;
+// Start server with MongoDB
+const PORT = process.env.PORT || 3001;
 
 async function startServer() {
   try {
-    console.log("🚀 Starting server with MySQL...");
-    
-    // Initialize database
-    await initializeDatabase();
-    console.log("✅ Database initialized");
-    
-    // Start server
+    console.log("🚀 Starting server with MongoDB...");
+
+    if (!process.env.MONGO_URI) {
+      throw new Error("MONGO_URI is not defined in environment variables");
+    }
+
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("✅ MongoDB Connected");
+
     app.listen(PORT, () => {
       console.log(`✅ Server running on http://localhost:${PORT}`);
-      console.log(`📊 Database: ${process.env.MYSQL_DATABASE || 'edu_platform'}`);
+      console.log(`📊 Database: MongoDB`);
     });
-    
   } catch (error) {
     console.error("❌ Failed to start server:", error.message);
-    console.log("\n💡 Make sure:");
-    console.log("   1. MySQL is installed and running");
-    console.log("   2. Check your .env file credentials");
-    console.log("   3. Try: mysql -u root -p");
     process.exit(1);
   }
 }

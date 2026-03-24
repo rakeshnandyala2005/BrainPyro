@@ -8,13 +8,29 @@ import Course from "../models/CourseModel.js";
 dotenv.config();
 const router = express.Router();
 
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID,
-  key_secret: process.env.RAZORPAY_KEY_SECRET,
-});
+const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID;
+const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET;
+
+let razorpay;
+if (RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET) {
+  razorpay = new Razorpay({
+    key_id: RAZORPAY_KEY_ID,
+    key_secret: RAZORPAY_KEY_SECRET,
+  });
+} else {
+  console.warn(
+    "⚠️ Razorpay keys are not set (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET). Razorpay endpoints will return an error."
+  );
+}
 
 // ✅ Create Razorpay order
 router.post("/create-razorpay-order", async (req, res) => {
+  if (!razorpay) {
+    return res
+      .status(500)
+      .json({ message: "Razorpay is not configured. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET." });
+  }
+
   try {
     const { courseTitle, price } = req.body;
 
